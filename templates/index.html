@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDG 7.b.1 再生能源人均瓦特管理系統</title>
+<meta name="description" content="SDG 7.b.1：10 國再生能源發電裝置容量（每人瓦特）與非再生能源占比，使用 IRENA、世界銀行與台灣政府開放資料。">
+<link rel="stylesheet" href="/static/style.css?v=1">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <span class="badge">SDG 7 · 7.b.1</span>
+  <h1>再生能源發電裝置容量（人均瓦特）管理系統</h1>
+  <p>追蹤 10 個國家每人平均擁有的再生能源發電裝置容量（W/人），各種再生能源分開呈現，並同步顯示非再生能源與占比。</p>
+</div></header>
+
+<main class="wrap">
+  <div id="loading"><div class="skeleton"></div><p class="note" id="loadmsg">正在取得最新資料…</p></div>
+  <div id="app" hidden>
+    <div class="status" id="status"></div>
+
+    <section class="panel">
+      <h2>選擇條件</h2>
+      <p class="sub">可全選、單選或複選國家；年份切換後所有圖表同步更新。</p>
+      <div class="controls">
+        <div><label for="year">年份</label><select id="year"></select></div>
+        <button id="all" class="ghost">全選</button>
+        <button id="none" class="ghost">清除</button>
+        <a id="exp" class="btn" href="#">匯出 Excel（目前選擇）</a>
+        <a id="expall" class="btn ghost" href="#">匯出 Excel（全部年份）</a>
+        <div><label for="imp">匯入 Excel</label><input id="imp" type="file" accept=".xlsx"> <a href="/template.xlsx" class="note">下載範本</a></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="impmsg"></div>
+    </section>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="panel">
+      <h2>各國人均再生能源裝置容量（W/人）— 依能源別分段</h2>
+      <p class="sub">每一色塊代表一種再生能源，不合併成單一類別；整條長度即為 7.b.1 指標值。</p>
+      <div class="chartbox"><canvas id="cStack"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>單一能源別跨國比較（W/人）</h2>
+      <p class="sub">選擇一種再生能源，比較各國人均裝置容量。</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="chartbox"><canvas id="cCmp"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>再生能源分項明細（W/人）</h2>
+      <div class="tablewrap"><table id="tRen"></table></div>
+      <p class="note" id="nRen"></p>
+    </section>
+
+    <section class="panel">
+      <h2>非再生能源與占比</h2>
+      <p class="sub">占比 = 該類裝置容量 ÷ 全部發電裝置容量（再生＋非再生＋IRENA 另列項目）。</p>
+      <div class="chartbox"><canvas id="cShare"></canvas></div>
+      <div class="tablewrap" style="margin-top:16px"><table id="tNon"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>單一國家詳細資料</h2>
+      <p class="sub">點選國家進入獨立頁面，查看圓餅圖、分項表與歷年變化。</p>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <p><b>指標定義：</b>SDG 7.b.1 為再生能源發電裝置容量除以人口，單位為瓦特／人（W/人）。計算式：容量(MW) × 10<sup>6</sup> ÷ 人口。</p>
+  <p><b>資料來源：</b>容量—IRENA IRENASTAT（挪威、德國、澳洲、美國、中國、日本、巴西、英國、韓國）、經濟部能源署「發電裝置容量年資料」（台灣，政府資料開放平臺）。人口—World Bank Open Data（SP.POP.TOTL；9 國）、內政部戶政司開放資料（台灣，年底各村里人口加總）。</p>
+  <p><b>說明：</b>抽蓄水力依 IRENA 與能源署分類列為非再生能源；IRENA 另列之「混合式水力」不計入再生或非再生合計。台灣統計之風力、生質能不細分子類，以原分類呈現。各國統計口徑不同，跨國比較請留意。</p>
+</div></footer>
+<script src="/static/common.js?v=1"></script>
+<script src="/static/app.js?v=1"></script>
+</body>
+</html>

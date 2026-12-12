@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ name }}｜SDG 7.b.1 詳細資料</title>
+<link rel="stylesheet" href="/static/style.css?v=1">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body data-code="{{ code }}">
+<header class="hero"><div class="wrap">
+  <span class="badge">SDG 7 · 7.b.1</span>
+  <h1>{{ name }}　再生能源與非再生能源詳細資料</h1>
+  <p>各種能源分開呈現，圓餅圖顯示占總發電裝置容量的比例。</p>
+  <div class="topnav"><a href="/">← 回到總覽</a></div>
+</div></header>
+
+<main class="wrap">
+  <div id="loading"><div class="skeleton"></div><p class="note" id="loadmsg">正在取得最新資料…</p></div>
+  <div id="app" hidden>
+    <div class="status" id="status"></div>
+    <section class="panel">
+      <div class="controls">
+        <div><label for="year">年份</label><select id="year"></select></div>
+        <a id="exp" class="btn" href="#">匯出本國 Excel（全部年份）</a>
+      </div>
+      <div id="notice"></div>
+    </section>
+    <div class="kpis" id="kpis"></div>
+
+    <section class="panel">
+      <h2>圓餅圖</h2>
+      <p class="sub">占比 = 該能源裝置容量 ÷ 全部發電裝置容量。</p>
+      <div class="grid3">
+        <div class="pie"><h3>再生 vs 非再生</h3><canvas id="p1"></canvas><ul class="legend" id="l1"></ul></div>
+        <div class="pie"><h3>再生能源：各能源別</h3><canvas id="p2"></canvas><ul class="legend" id="l2"></ul></div>
+        <div class="pie"><h3>非再生能源：各能源別</h3><canvas id="p3"></canvas><ul class="legend" id="l3"></ul></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>能源別明細</h2>
+      <div class="tablewrap"><table id="tDet"></table></div>
+    </section>
+
+    <section class="panel">
+      <h2>歷年人均再生能源裝置容量（W/人）</h2>
+      <p class="sub">依再生能源別堆疊，各能源分開標示。</p>
+      <div class="chartbox"><canvas id="cTrend"></canvas></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><p>資料來源與定義請見<a href="/">總覽頁</a>頁尾。人均值 = 容量(MW) × 10<sup>6</sup> ÷ 人口。</p></div></footer>
+<script src="/static/common.js?v=1"></script>
+<script src="/static/country.js?v=1"></script>
+</body>
+</html>
